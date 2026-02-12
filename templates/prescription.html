@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prescription</title>
+
+    <!-- MERGED CSS -->
+    <style>
+        body {
+            background: #e6e6e6;
+            font-family: "Times New Roman", serif;
+        }
+
+        .page {
+            width: 850px;
+            min-height: 1100px;
+            background: white;
+            margin: 20px auto;
+            padding: 30px 40px;
+            border: 1px solid #000;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 {
+            font-size: 26px;
+            margin: 0;
+        }
+
+        .header-left p {
+            font-size: 16px;
+            margin: 2px 0;
+        }
+
+        .header-right h2 {
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        /* PATIENT DETAILS */
+        .patient-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        .patient-details p {
+            margin: 6px 0;
+        }
+
+        /* FORM */
+        .input-form {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .input-form label {
+            font-weight: bold;
+        }
+
+        .input-form input {
+            padding: 5px;
+            font-family: inherit;
+        }
+
+        .input-form button {
+            grid-column: span 4;
+            padding: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        /* RX */
+        .rx {
+            font-size: 26px;
+            margin: 15px 0;
+        }
+
+        /* TABLE */
+        .medicine-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        .medicine-table th,
+        .medicine-table td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .medicine-table th {
+            background: #f2f2f2;
+        }
+
+        /* ADVICE */
+        .advice {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 60px;
+            font-size: 16px;
+        }
+
+        /* PRINT */
+        .print-btn {
+            text-align: center;
+            margin: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .print-btn,
+            .input-form {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left" contenteditable="true">
+            <h1>Dr. Name, MBBS, MD</h1>
+            <p>Speciality</p>
+            <p>Hospital / Clinic Name</p>
+            <p>Address | Phone</p>
+        </div>
+        <div class="header-right">
+            <h2>PRESCRIPTION</h2>
+        </div>
+    </div>
+
+    <hr>
+
+  <!-- PATIENT DETAILS -->
+<div class="patient-details">
+    <div>
+        <p>
+            <strong>Patient Name:</strong>
+            <input type="text" class="inline-input" name="patient_name">
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            <input type="text" class="inline-input" name="patient_address">
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            <input type="date" class="inline-input" name="visit_date">
+        </p>
+    </div>
+
+    <div>
+        <p><strong>Diagnosis:</strong> {{ data.disease or "________" }}</p>
+        <p><strong>Fever:</strong> {{ data.fever or "-" }} °F</p>
+        <p><strong>BP:</strong> {{ data.bp or "-" }}</p>
+        <p><strong>Sugar:</strong> {{ data.sugar or "-" }} mg/dL</p>
+    </div>
+</div>
+
+    <hr>
+
+    <!-- INPUT FORM -->
+    <form method="POST" class="input-form">
+        <label>Disease</label>
+        <input type="text" name="disease" required>
+
+        <label>Fever (°F)</label>
+        <input type="number" step="0.1" name="Temperature">
+
+        <label>BP (Sys)</label>
+        <input type="number" name="bp_sys">
+
+        <label>BP (Dia)</label>
+        <input type="number" name="bp_dia">
+
+        <label>Sugar (mg/dL)</label>
+        <input type="number" name="sugar">
+
+        <div></div>
+        <div></div>
+
+        <button type="submit">Generate Prescription</button>
+    </form>
+
+    <!-- RX -->
+    <div class="rx">℞</div>
+
+    <!-- MEDICINE TABLE -->
+    <table class="medicine-table">
+        <tr>
+            <th>Medicine</th>
+            <th>Morning</th>
+            <th>Afternoon</th>
+            <th>Night</th>
+            <th>Qty</th>
+        </tr>
+
+        {% for med in medicines %}
+        <tr>
+            <td contenteditable="true">{{ med }}</td>
+            <td><input type="checkbox"></td>
+            <td><input type="checkbox"></td>
+            <td><input type="checkbox"></td>
+            <td><input type="number" value="5"></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- ADVICE -->
+    <div class="advice" contenteditable="true">
+        Advice: Take medicines as prescribed. Follow up if symptoms persist.
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>Signature: _____________________________</p>
+        <p>Date: _________________________________</p>
+    </div>
+
+</div>
+
+<div class="print-btn">
+    <button onclick="window.print()">🖨 Print Prescription</button>
+</div>
+
+</body>
+</html>
