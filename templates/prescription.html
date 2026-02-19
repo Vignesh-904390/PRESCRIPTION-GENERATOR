@@ -20,7 +20,6 @@
             border: 1px solid #000;
         }
 
-        /* HEADER */
         .header {
             display: flex;
             justify-content: space-between;
@@ -42,7 +41,6 @@
             letter-spacing: 2px;
         }
 
-        /* PATIENT DETAILS */
         .patient-details {
             display: flex;
             justify-content: space-between;
@@ -54,7 +52,6 @@
             margin: 6px 0;
         }
 
-        /* FORM */
         .input-form {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -79,13 +76,11 @@
             cursor: pointer;
         }
 
-        /* RX */
         .rx {
             font-size: 26px;
             margin: 15px 0;
         }
 
-        /* TABLE */
         .medicine-table {
             width: 100%;
             border-collapse: collapse;
@@ -103,22 +98,28 @@
             background: #f2f2f2;
         }
 
-        /* ADVICE */
         .advice {
             margin-top: 20px;
             font-size: 16px;
         }
 
-        /* FOOTER */
         .footer {
             margin-top: 60px;
             font-size: 16px;
         }
 
-        /* PRINT */
         .print-btn {
             text-align: center;
             margin: 20px;
+        }
+
+        .health-status {
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        .health-status p {
+            margin: 4px 0;
         }
 
         @media print {
@@ -152,32 +153,46 @@
 
     <hr>
 
-  <!-- PATIENT DETAILS -->
-<div class="patient-details">
-    <div>
-        <p>
-            <strong>Patient Name:</strong>
-            <input type="text" class="inline-input" name="patient_name">
-        </p>
+    <!-- PATIENT DETAILS -->
+    <div class="patient-details">
+        <div>
+            <p><strong>Patient Name:</strong>
+                <input type="text" class="inline-input" name="patient_name">
+            </p>
 
-        <p>
-            <strong>Address:</strong>
-            <input type="text" class="inline-input" name="patient_address">
-        </p>
+            <p><strong>Address:</strong>
+                <input type="text" class="inline-input" name="patient_address">
+            </p>
 
-        <p>
-            <strong>Date:</strong>
-            <input type="date" class="inline-input" name="visit_date">
-        </p>
+            <p><strong>Date:</strong>
+                <input type="date" class="inline-input" name="visit_date">
+            </p>
+        </div>
+
+        <div>
+            <p><strong>Diagnosis:</strong> {{ data.disease or "________" }}</p>
+            <p><strong>Fever:</strong> {{ data.fever if data.fever else "-" }} °F</p>
+            <p><strong>BP:</strong> 
+                {% if data.bp %}
+                    {{ data.bp[0] }}/{{ data.bp[1] }}
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+            <p><strong>Sugar:</strong> {{ data.sugar if data.sugar else "-" }} mg/dL</p>
+        </div>
     </div>
 
-    <div>
-        <p><strong>Diagnosis:</strong> {{ data.disease or "________" }}</p>
-        <p><strong>Fever:</strong> {{ data.fever or "-" }} °F</p>
-        <p><strong>BP:</strong> {{ data.bp or "-" }}</p>
-        <p><strong>Sugar:</strong> {{ data.sugar or "-" }} mg/dL</p>
+    <!-- NEW: HEALTH STATUS SECTION -->
+    {% if health_status %}
+    <div class="health-status">
+        <hr>
+        <strong>Health Status:</strong>
+        {% for key, value in health_status.items() %}
+            <p>{{ value }}</p>
+        {% endfor %}
     </div>
-</div>
+    {% endif %}
 
     <hr>
 
@@ -187,7 +202,8 @@
         <input type="text" name="disease" required>
 
         <label>Fever (°F)</label>
-        <input type="number" step="0.1" name="Temperature">
+        <!-- FIXED NAME -->
+        <input type="number" step="0.1" name="fever">
 
         <label>BP (Sys)</label>
         <input type="number" name="bp_sys">
@@ -228,12 +244,10 @@
         {% endfor %}
     </table>
 
-    <!-- ADVICE -->
     <div class="advice" contenteditable="true">
         Advice: Take medicines as prescribed. Follow up if symptoms persist.
     </div>
 
-    <!-- FOOTER -->
     <div class="footer">
         <p>Signature: _____________________________</p>
         <p>Date: _________________________________</p>
